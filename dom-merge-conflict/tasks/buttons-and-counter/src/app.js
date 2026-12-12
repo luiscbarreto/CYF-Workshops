@@ -1,4 +1,6 @@
 //increments the number in a node's text
+import { header } from "./header.js";
+import { main } from "./main.js";
 function increment(node) {
   let current = node.textContent;
   node.textContent = Number(current) + 1;
@@ -6,7 +8,8 @@ function increment(node) {
 
 export function App() {
   const body = document.createElement("body");
-
+  body.appendChild(main);
+  body.appendChild(header);
   const button = body.querySelector("#increment");
   const counter = body.querySelector("#counter");
   button.addEventListener("click", () => {
