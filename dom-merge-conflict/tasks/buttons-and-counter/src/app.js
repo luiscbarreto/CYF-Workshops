@@ -6,15 +6,33 @@ function increment(node) {
   node.textContent = Number(current) + 1;
 }
 
+function decrement(node) {
+  let current = node.textContent;
+  node.textContent = Number(current) - 1;
+}
+
 export function App() {
   const body = document.createElement("body");
   body.appendChild(main);
   body.appendChild(header);
-  const button = body.querySelector("#increment");
+
   const counter = body.querySelector("#counter");
+  const decrementButton = body.querySelector("#decrement");
+ 
+  
+  const button = body.querySelector("#increment");
+  
+
   button.addEventListener("click", () => {
     increment(counter);
   });
 
+   decrementButton.addEventListener("click", () => {
+    decrement(counter);
+
+   });
+    
+
+   
   return body;
 }
